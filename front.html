@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEUROSCAN</title>
+    <link rel="stylesheet" href="fontpagestyle.css">
+</head>
+<body>
+    <div class="card">
+        <h1>NEUROSCAN</h1>
+        <P>SCREENING TOOL FOR NEUROLOGICAL CONDITIONS</P>
+    </div>
+
+    <div class="card">
+        <form action="page2.html" method="get" onsubmit="savePatientData()">
+        <label for="">FULL NAME:</label> <br> <br>
+        <input type="text" id="patientName" placeholder="enter the name" required> 
+        <br> <br>
+
+        <label for="">AGE:</label> <br>
+        <input type="number" id="patientAge" placeholder="what is your age?" required>
+        <br> <br>
+
+        <button type="submit">Continue</button>
+        </form>
+        <script>
+function savePatientData() {
+    localStorage.setItem(
+        "patientName",
+        document.getElementById("patientName").value
+    );
+    localStorage.setItem(
+        "patientAge",
+        document.getElementById("patientAge").value
+    );
+}
+</script>
+
+    </div>
+    
+     
+
+    
+</body>
+</html>

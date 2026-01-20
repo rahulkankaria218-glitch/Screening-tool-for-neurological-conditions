@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NeuroScan | Result</title>
+  <link rel="stylesheet" href="resultstyle.css">
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>NEUROSCAN</h1>
+    <p class="subtitle">Screening Result</p>
+
+    <div class="section">
+      <h3>Patient Details</h3>
+      <p><strong>Name:</strong> <span id="displayName"></span></p>
+      <p><strong>Age:</strong> <span id="displayAge"></span></p>
+
+    </div>
+
+    <div class="section">
+      <h3>Screening Summary</h3>
+      <p><strong>Possible Condition:</strong> <span id="condition"></span></p>
+      <p><strong>Risk Level:</strong> <span id="level"></span></p>
+      <p><strong>Heart Beat:</strong> <span id="level"></span></p>
+    </div>
+
+   
+
+    <button onclick="location.href='front.html'">
+      Restart Screening
+    </button>
+    <br><br>
+    <button onclick="downloadPDF()">
+    Download Result as PDF
+</button>
+
+  </div>
+  <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const name = localStorage.getItem("patientName");
+        const age = localStorage.getItem("patientAge");
+
+        if (!name || !age) {
+          window.location.href = "front.html";
+          return;
+        }
+
+        document.getElementById("displayName").textContent = name;
+        document.getElementById("displayAge").textContent = age;
+      });
+    </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const name = localStorage.getItem("patientName");
+    const age = localStorage.getItem("patientAge");
+
+    if (!name || !age) {
+        window.location.href = "front.html";
+        return;
+    }
+
+    document.getElementById("displayName").textContent = name;
+    document.getElementById("displayAge").textContent = age;
+});
+
+// PDF GENERATION FUNCTION
+function downloadPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const name = localStorage.getItem("patientName");
+    const age = localStorage.getItem("patientAge");
+    const condition = document.getElementById("condition")?.textContent || "N/A";
+    const level = document.getElementById("level")?.textContent || "N/A";
+
+    let y = 20;
+
+    doc.setFontSize(18);
+    doc.text("NEUROSCAN - Screening Report", 20, y);
+    y += 12;
+
+    doc.setFontSize(12);
+    doc.text("Patient Details", 20, y);
+    y += 8;
+
+    doc.text(`Name: ${name}`, 20, y);
+    y += 8;
+    doc.text(`Age: ${age}`, 20, y);
+    y += 12;
+
+    doc.text("Screening Summary", 20, y);
+    y += 8;
+
+    doc.text(`Possible Condition: ${condition}`, 20, y);
+    y += 8;
+    doc.text(`Risk Level: ${level}`, 20, y);
+    y += 12;
+
+    doc.setFontSize(10);
+    doc.text(
+        "Note: This is a screening tool, not a medical diagnosis.",
+        20,
+        y
+    );
+
+    doc.save(`NeuroScan_Report_${name}.pdf`);
+}
+</script>
+
+
+</body>
+
+</html>
